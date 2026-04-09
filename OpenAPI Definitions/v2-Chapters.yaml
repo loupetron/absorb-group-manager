@@ -1,0 +1,450 @@
+x-generator: NSwag v13.18.2.0 (NJsonSchema v10.8.0.0 (Newtonsoft.Json v11.0.0.0))
+swagger: '2.0'
+info:
+  title: Absorb Integration API
+  version: v2
+consumes:
+  - application/json
+produces:
+  - application/json
+paths:
+  /chapters/{id}:
+    get:
+      tags:
+        - Chapters
+      summary: Get chapter.
+      operationId: Chapters_GetChapter
+      parameters:
+        - type: string
+          name: id
+          in: path
+          required: true
+          description: The ID of the chapter.
+          format: guid
+          x-nullable: false
+        - type: string
+          name: x-api-key
+          in: header
+        - type: string
+          name: x-api-version
+          in: header
+          description: '2'
+      responses:
+        '200':
+          x-nullable: false
+          description: ''
+          schema:
+            $ref: '#/definitions/NonPagedChapterResource'
+        '404':
+          x-nullable: false
+          description: Chapter not found.
+          schema:
+            $ref: '#/definitions/GenericErrorResponse'
+      security:
+        - api_key: []
+  /courses/{courseId}/chapters:
+    get:
+      tags:
+        - Chapters
+      summary: Lists chapters of a course.
+      operationId: Chapters_GetCourseChapters
+      parameters:
+        - type: string
+          name: courseId
+          in: path
+          required: true
+          description: The ID of the course.
+          format: guid
+          x-nullable: false
+        - type: string
+          name: x-api-key
+          in: header
+        - type: string
+          name: x-api-version
+          in: header
+          description: '2'
+      responses:
+        '200':
+          x-nullable: false
+          description: ''
+          schema:
+            type: array
+            items:
+              $ref: '#/definitions/NonPagedChapterResource'
+        '404':
+          x-nullable: false
+          description: Course not found.
+          schema:
+            $ref: '#/definitions/GenericErrorResponse'
+      security:
+        - api_key: []
+  /courses/{courseId}/chapters/{chapterId}:
+    get:
+      tags:
+        - Chapters
+      summary: Get chapter from a course.
+      operationId: Chapters_GetCourseChapterById
+      parameters:
+        - type: string
+          name: chapterId
+          in: path
+          required: true
+          description: The ID of the chapter.
+          format: guid
+          x-nullable: false
+        - type: string
+          name: courseId
+          in: path
+          required: true
+          description: The ID of the course.
+          format: guid
+          x-nullable: false
+        - type: string
+          name: x-api-key
+          in: header
+        - type: string
+          name: x-api-version
+          in: header
+          description: '2'
+      responses:
+        '200':
+          x-nullable: false
+          description: ''
+          schema:
+            $ref: '#/definitions/NonPagedChapterResource'
+        '404':
+          x-nullable: false
+          description: Course or chapter not found.
+          schema:
+            $ref: '#/definitions/GenericErrorResponse'
+      security:
+        - api_key: []
+  /chapters:
+    get:
+      tags:
+        - Chapters
+      summary: Lists chapters.
+      operationId: Chapters_GetChapters
+      parameters:
+        - type: string
+          name: _filter
+          in: query
+          description: >-
+            One or more filter operations to be performed on the collection.
+
+            The referenced fields must allow filtering. See the respective
+            report's schema for which fields can be filtered. 
+                        
+            Supports most of the [OData filter
+            syntax](http://docs.oasis-open.org/odata/odata/v4.01/cs01/part2-url-conventions/odata-v4.01-cs01-part2-url-conventions.html#sec_SystemQueryOptionfilter).
+                        
+            Supported operations:
+                * eq,
+                * ne,
+                * gt,
+                * ge,
+                * lt,
+                * le,
+                * and,
+                * or,
+                * not,
+                * ()
+
+            Supported functions:
+                * substringof('value',fieldName),
+                * endswith(fieldName,'value'),
+                * startswith(fieldName,'value'),
+                * tolower(fieldName),
+                * toupper(fieldName)
+                        
+            Examples:
+
+            * _filter=`firstname eq 'Jeffrey'`
+
+            * _filter=`id eq guid'a14c149a-2ce0-41d4-b532-02189ad3cb22'`
+
+            * _filter=`startsWith(lastname,'leb') or dateAdded ge
+            datetime'1998-03-06T20:38:07Z'`
+          x-nullable: true
+        - type: string
+          name: _sort
+          in: query
+          description: >-
+            Optional list of comma-separated fields to sort the collection by.
+
+
+            The referenced fields must allow sorting. See the respective
+            report's schema for which fields can be sorted. 
+
+            If not specified, all report fields are returned.
+
+
+            To sort in a descending manner, prefix the field name with `-`. For
+            example, 
+
+            `_sort=name,-date`, sorts the collection of items by `name`
+            (ascending) 
+
+            and then by `date` (descending).
+          x-nullable: true
+        - type: string
+          name: _limit
+          in: query
+          description: >-
+            The maximum number of items to return in the current page of the
+            collection.
+          x-nullable: true
+        - type: string
+          name: _offset
+          in: query
+          description: The number of pages to offset into the collection.
+          x-nullable: true
+        - type: string
+          name: x-api-key
+          in: header
+        - type: string
+          name: x-api-version
+          in: header
+          description: '2'
+      responses:
+        '200':
+          x-nullable: false
+          description: ''
+          schema:
+            $ref: '#/definitions/ChaptersResource'
+        '422':
+          x-nullable: false
+          description: A validation error occured with the provided parameters.
+          schema:
+            $ref: '#/definitions/GenericErrorResponse'
+      security:
+        - api_key: []
+definitions:
+  ChapterResource:
+    type: object
+    description: Represents information about a chapter for an Integration API endpoint.
+    properties:
+      id:
+        type: string
+        description: |-
+          `Filterable` 
+
+          The unique chapter identifier.
+        format: guid
+      name:
+        type: string
+        description: |-
+          `Sortable` `Filterable` 
+
+          The chapter's name.
+      lessonIds:
+        type: array
+        description: A list of the lesson id's contained in the chapter.
+        items:
+          type: string
+          format: guid
+      order:
+        type: integer
+        description: |-
+          `Sortable` `Filterable` 
+
+          The position the chapter appears in the course.
+        format: int32
+  Link:
+    type: object
+    properties:
+      Rel:
+        $ref: '#/definitions/Relation'
+      Items:
+        type: array
+        items:
+          $ref: '#/definitions/LinkItem'
+  Relation:
+    type: object
+    properties:
+      Name:
+        type: string
+  LinkItem:
+    type: object
+    properties:
+      Href:
+        type: string
+      Name:
+        type: string
+      Templated:
+        type: boolean
+      Type:
+        type: string
+      Deprecation:
+        type: string
+      Profile:
+        type: string
+      Title:
+        type: string
+      Hreflang:
+        type: string
+  IEmbeddedResource:
+    type: object
+    x-abstract: true
+    properties:
+      Name:
+        type: string
+      Resources:
+        type: array
+        items:
+          $ref: '#/definitions/IResource'
+  IResource:
+    type: object
+    x-abstract: true
+    properties:
+      Links:
+        type: array
+        items:
+          $ref: '#/definitions/Link'
+      EmbeddedResources:
+        type: array
+        items:
+          $ref: '#/definitions/IEmbeddedResource'
+  GenericErrorResponse:
+    type: object
+    description: |-
+      This class is NOT to be used as an actual response. This is to be used as
+      the return type for non-200 responses in `SwaggerResponse` attributes.
+    properties:
+      validations:
+        type: array
+        description: The validations (if any) which caused the error.
+        items:
+          type: string
+      code:
+        description: The status code returned.
+        allOf:
+          - $ref: '#/definitions/HttpStatusCode'
+      message:
+        type: string
+        description: The error message.
+      term:
+        type: string
+        description: The general error term.
+      _meta:
+        type: object
+        description: 'A list of meta data (if any). '
+        additionalProperties:
+          type: string
+  HttpStatusCode:
+    type: integer
+    description: ''
+    x-enumNames:
+      - Continue
+      - SwitchingProtocols
+      - OK
+      - Created
+      - Accepted
+      - NonAuthoritativeInformation
+      - NoContent
+      - ResetContent
+      - PartialContent
+      - MultipleChoices
+      - Ambiguous
+      - MovedPermanently
+      - Moved
+      - Found
+      - Redirect
+      - SeeOther
+      - RedirectMethod
+      - NotModified
+      - UseProxy
+      - Unused
+      - TemporaryRedirect
+      - RedirectKeepVerb
+      - BadRequest
+      - Unauthorized
+      - PaymentRequired
+      - Forbidden
+      - NotFound
+      - MethodNotAllowed
+      - NotAcceptable
+      - ProxyAuthenticationRequired
+      - RequestTimeout
+      - Conflict
+      - Gone
+      - LengthRequired
+      - PreconditionFailed
+      - RequestEntityTooLarge
+      - RequestUriTooLong
+      - UnsupportedMediaType
+      - RequestedRangeNotSatisfiable
+      - ExpectationFailed
+      - UpgradeRequired
+      - InternalServerError
+      - NotImplemented
+      - BadGateway
+      - ServiceUnavailable
+      - GatewayTimeout
+      - HttpVersionNotSupported
+  NonPagedChapterResource:
+    type: object
+    description: >-
+      This class is NOT to be used as an actual response. This is to be used as
+      the `SwaggerResponse` return type for
+
+      non-paginated endpoints that return ChapterResource.
+    properties:
+      id:
+        type: string
+        description: The unique chapter identifier.
+        format: guid
+      name:
+        type: string
+        description: The chapter's name.
+      lessonIds:
+        type: array
+        description: A list of the lesson id's contained in the chapter.
+        items:
+          type: string
+          format: guid
+      order:
+        type: integer
+        description: The position the chapter appears in the course.
+        format: int32
+  ChaptersResource:
+    type: object
+    description: A resource representing a paginated list of ChapterResources.
+    properties:
+      totalItems:
+        type: integer
+        description: The total number of items in the unbounded collection
+        format: int32
+      returnedItems:
+        type: integer
+        description: The number of items in the bound collection being returned
+        format: int32
+      limit:
+        type: integer
+        description: The current page size for the collection
+        format: int32
+      offset:
+        type: integer
+        description: The current offset for the collection
+        format: int32
+      chapters:
+        type: array
+        description: A collection of ChapterResources.
+        items:
+          $ref: '#/definitions/ChapterResource'
+securityDefinitions:
+  api_key:
+    type: apiKey
+    name: x-api-key
+    in: header
+tags:
+  - name: Chapters
+x-servers:
+  - url: https://rest.myabsorb.com
+    description: US
+  - url: https://rest.myabsorb.ca
+    description: CA
+  - url: https://rest.myabsorb.eu
+    description: EU
+  - url: https://rest.myabsorb.com.au
+    description: AU

@@ -1,0 +1,731 @@
+x-generator: NSwag v13.18.2.0 (NJsonSchema v10.8.0.0 (Newtonsoft.Json v11.0.0.0))
+swagger: '2.0'
+info:
+  title: Absorb Integration API
+  version: v2
+consumes:
+  - application/json
+produces:
+  - application/json
+paths:
+  /groups:
+    get:
+      tags:
+        - Groups
+      summary: Get groups.
+      description: >-
+        UserIds returns a max of 50,000. A default Id
+        ("00000000-0000-0000-0000-000000000000") will be appended to the end of
+        the list to indicate there are more than 50,000 UserIds.
+      operationId: Groups_GetGroups
+      parameters:
+        - type: string
+          name: limit
+          in: query
+          description: >-
+            *(Deprecated)* The maximum number of items to return in the current
+            page of the collection.
+          x-nullable: true
+        - type: string
+          name: offset
+          in: query
+          description: '*(Deprecated)* The number of pages to offset into the collection.'
+          x-nullable: true
+        - type: string
+          name: _filter
+          in: query
+          description: >-
+            One or more filter operations to be performed on the collection.
+
+            The referenced fields must allow filtering. See the respective
+            report's schema for which fields can be filtered. 
+                        
+            Supports most of the [OData filter
+            syntax](http://docs.oasis-open.org/odata/odata/v4.01/cs01/part2-url-conventions/odata-v4.01-cs01-part2-url-conventions.html#sec_SystemQueryOptionfilter).
+                        
+            Supported operations:
+                * eq,
+                * ne,
+                * gt,
+                * ge,
+                * lt,
+                * le,
+                * and,
+                * or,
+                * not,
+                * ()
+
+            Supported functions:
+                * substringof('value',fieldName),
+                * endswith(fieldName,'value'),
+                * startswith(fieldName,'value'),
+                * tolower(fieldName),
+                * toupper(fieldName)
+                        
+            Examples:
+
+            * _filter=`firstname eq 'Jeffrey'`
+
+            * _filter=`id eq guid'a14c149a-2ce0-41d4-b532-02189ad3cb22'`
+
+            * _filter=`startsWith(lastname,'leb') or dateAdded ge
+            datetime'1998-03-06T20:38:07Z'`
+          x-nullable: true
+        - type: string
+          name: _sort
+          in: query
+          description: >-
+            Optional list of comma-separated fields to sort the collection by.
+
+
+            The referenced fields must allow sorting. See the respective
+            report's schema for which fields can be sorted. 
+
+            If not specified, all report fields are returned.
+
+
+            To sort in a descending manner, prefix the field name with `-`. For
+            example, 
+
+            `_sort=name,-date`, sorts the collection of items by `name`
+            (ascending) 
+
+            and then by `date` (descending).
+          x-nullable: true
+        - type: string
+          name: _limit
+          in: query
+          description: >-
+            The maximum number of items to return in the current page of the
+            collection.
+          x-nullable: true
+        - type: string
+          name: _offset
+          in: query
+          description: The number of pages to offset into the collection.
+          x-nullable: true
+        - type: string
+          name: x-api-key
+          in: header
+        - type: string
+          name: x-api-version
+          in: header
+          description: '2'
+      responses:
+        '200':
+          x-nullable: false
+          description: ''
+          schema:
+            $ref: '#/definitions/GroupsResource'
+        '422':
+          x-nullable: false
+          description: A validation error occured with the provided parameters.
+          schema:
+            $ref: '#/definitions/GenericErrorResponse'
+      security:
+        - api_key: []
+    post:
+      tags:
+        - Groups
+      summary: Create group.
+      operationId: Groups_CreateGroup
+      parameters:
+        - name: request
+          in: body
+          description: The request to create the group.
+          schema:
+            $ref: '#/definitions/CreateGroupRequest'
+          x-nullable: true
+        - type: string
+          name: x-api-key
+          in: header
+        - type: string
+          name: x-api-version
+          in: header
+          description: '2'
+      responses:
+        '201':
+          x-nullable: false
+          description: ''
+          schema:
+            $ref: '#/definitions/CreateGroupResource'
+        '403':
+          x-nullable: false
+          description: Invalid permissions to create group.
+          schema:
+            $ref: '#/definitions/GenericErrorResponse'
+        '404':
+          x-nullable: false
+          description: Scoped department not found.
+          schema:
+            $ref: '#/definitions/GenericErrorResponse'
+        '422':
+          x-nullable: false
+          description: A validation error occured with the provided parameters.
+          schema:
+            $ref: '#/definitions/GenericErrorResponse'
+      security:
+        - api_key: []
+  /groups/{id}:
+    get:
+      tags:
+        - Groups
+      summary: Get group.
+      description: >-
+        UserIds returns a max of 50,000. A default Id
+        ("00000000-0000-0000-0000-000000000000") will be appended to the end of
+        the list to indicate there are more than 50,000 UserIds.
+      operationId: Groups_GetGroup
+      parameters:
+        - type: string
+          name: id
+          in: path
+          required: true
+          description: The ID of the group.
+          format: guid
+          x-nullable: false
+        - type: string
+          name: x-api-key
+          in: header
+        - type: string
+          name: x-api-version
+          in: header
+          description: '2'
+      responses:
+        '200':
+          x-nullable: false
+          description: ''
+          schema:
+            $ref: '#/definitions/NonPagedGroupResource'
+        '404':
+          x-nullable: false
+          description: Group not found.
+          schema:
+            $ref: '#/definitions/GenericErrorResponse'
+      security:
+        - api_key: []
+    put:
+      tags:
+        - Groups
+      summary: Update a group.
+      operationId: Groups_PutGroup
+      parameters:
+        - type: string
+          name: id
+          in: path
+          required: true
+          description: The group identifier.
+          format: guid
+          x-nullable: false
+        - name: request
+          in: body
+          description: The request to update a group.
+          schema:
+            $ref: '#/definitions/UpdateGroupRequest'
+          x-nullable: true
+        - type: string
+          name: x-api-key
+          in: header
+        - type: string
+          name: x-api-version
+          in: header
+          description: '2'
+      responses:
+        '200':
+          x-nullable: false
+          description: ''
+          schema:
+            $ref: '#/definitions/UpdateGroupResource'
+        '400':
+          x-nullable: false
+          description: Group not accepted.
+          schema:
+            $ref: '#/definitions/GenericErrorResponse'
+        '403':
+          x-nullable: false
+          description: Invalid permissions to modify the group.
+          schema:
+            $ref: '#/definitions/GenericErrorResponse'
+        '404':
+          x-nullable: false
+          description: Group or scoped department not found.
+          schema:
+            $ref: '#/definitions/GenericErrorResponse'
+        '422':
+          x-nullable: false
+          description: A validation error occured with the provided parameters.
+          schema:
+            $ref: '#/definitions/GenericErrorResponse'
+      security:
+        - api_key: []
+  /groups/{id}/users/assign:
+    post:
+      tags:
+        - Groups
+      summary: Assign users to group.
+      operationId: Groups_AssignUsers
+      parameters:
+        - type: string
+          name: id
+          in: path
+          required: true
+          description: The ID of the group.
+          format: guid
+          x-nullable: false
+        - name: request
+          in: body
+          description: The request to assign users to the group.
+          schema:
+            $ref: '#/definitions/AssignUsersToGroupRequest'
+          x-nullable: true
+        - type: string
+          name: x-api-key
+          in: header
+        - type: string
+          name: x-api-version
+          in: header
+          description: '2'
+      responses:
+        '200':
+          x-nullable: false
+          description: Users successfully assigned to group.
+          schema:
+            type: file
+        '400':
+          x-nullable: false
+          description: Invalid request data.
+          schema:
+            $ref: '#/definitions/GenericErrorResponse'
+        '403':
+          x-nullable: false
+          description: Invalid permissions to assign users to group.
+          schema:
+            $ref: '#/definitions/GenericErrorResponse'
+        '404':
+          x-nullable: false
+          description: Group not found.
+          schema:
+            $ref: '#/definitions/GenericErrorResponse'
+        '422':
+          x-nullable: false
+          description: A validation error occured with the provided parameters.
+          schema:
+            $ref: '#/definitions/GenericErrorResponse'
+      security:
+        - api_key: []
+  /groups/{id}/users/unassign:
+    post:
+      tags:
+        - Groups
+      summary: Unassign users from group.
+      operationId: Groups_UnassignUsersFromGroup
+      parameters:
+        - type: string
+          name: id
+          in: path
+          required: true
+          description: The group ID to unassign users from.
+          format: guid
+          x-nullable: false
+        - name: request
+          in: body
+          description: The request to create the group.
+          schema:
+            $ref: '#/definitions/UnassignUsersFromGroupRequest'
+          x-nullable: true
+        - type: string
+          name: x-api-key
+          in: header
+        - type: string
+          name: x-api-version
+          in: header
+          description: '2'
+      responses:
+        '200':
+          description: ''
+        '403':
+          x-nullable: false
+          description: Invalid permissions to modify group.
+          schema:
+            $ref: '#/definitions/GenericErrorResponse'
+        '404':
+          x-nullable: false
+          description: Users or groups were not found.
+          schema:
+            $ref: '#/definitions/GenericErrorResponse'
+        '422':
+          x-nullable: false
+          description: A validation error occured with the provided parameters.
+          schema:
+            $ref: '#/definitions/GenericErrorResponse'
+      security:
+        - api_key: []
+definitions:
+  GroupsResource:
+    type: object
+    description: Represents a collection of GroupResource.
+    properties:
+      totalItems:
+        type: integer
+        description: The total number of items in the unbounded collection
+        format: int32
+      returnedItems:
+        type: integer
+        description: The number of items in the bound collection being returned
+        format: int32
+      limit:
+        type: integer
+        description: The current page size for the collection
+        format: int32
+      offset:
+        type: integer
+        description: The current offset for the collection
+        format: int32
+      groups:
+        type: array
+        items:
+          $ref: '#/definitions/GroupResource'
+  Link:
+    type: object
+    properties:
+      Rel:
+        $ref: '#/definitions/Relation'
+      Items:
+        type: array
+        items:
+          $ref: '#/definitions/LinkItem'
+  Relation:
+    type: object
+    properties:
+      Name:
+        type: string
+  LinkItem:
+    type: object
+    properties:
+      Href:
+        type: string
+      Name:
+        type: string
+      Templated:
+        type: boolean
+      Type:
+        type: string
+      Deprecation:
+        type: string
+      Profile:
+        type: string
+      Title:
+        type: string
+      Hreflang:
+        type: string
+  IEmbeddedResource:
+    type: object
+    x-abstract: true
+    properties:
+      Name:
+        type: string
+      Resources:
+        type: array
+        items:
+          $ref: '#/definitions/IResource'
+  IResource:
+    type: object
+    x-abstract: true
+    properties:
+      Links:
+        type: array
+        items:
+          $ref: '#/definitions/Link'
+      EmbeddedResources:
+        type: array
+        items:
+          $ref: '#/definitions/IEmbeddedResource'
+  GroupResource:
+    type: object
+    description: Represents information about a group for an Integration API endpoint.
+    properties:
+      id:
+        type: string
+        description: |-
+          `Filterable` 
+
+          Group identifier.
+        format: guid
+      name:
+        type: string
+        description: |-
+          `Default Sort` `Sortable` `Filterable` 
+
+          The name of the group.
+      isAutomatic:
+        type: boolean
+        description: |-
+          `Sortable` `Filterable` 
+
+          Whether the associate users are added automatically.
+      userIds:
+        type: array
+        description: >-
+          `Filterable` 
+
+
+          The user identifiers of associate users. Returns a max of 50,000.
+          Presence of default Id ("00000000-0000-0000-0000-000000000000") at the
+          end will indicate there are more than 50,000 UserIds.
+        items:
+          type: string
+          format: guid
+      dateEdited:
+        type: string
+        description: |-
+          `Sortable` `Filterable` 
+
+          The group's last edited date.
+        format: date-time
+      dateAdded:
+        type: string
+        description: |-
+          `Sortable` `Filterable` 
+
+          The date the group was added.
+        format: date-time
+  GenericErrorResponse:
+    type: object
+    description: |-
+      This class is NOT to be used as an actual response. This is to be used as
+      the return type for non-200 responses in `SwaggerResponse` attributes.
+    properties:
+      validations:
+        type: array
+        description: The validations (if any) which caused the error.
+        items:
+          type: string
+      code:
+        description: The status code returned.
+        allOf:
+          - $ref: '#/definitions/HttpStatusCode'
+      message:
+        type: string
+        description: The error message.
+      term:
+        type: string
+        description: The general error term.
+      _meta:
+        type: object
+        description: 'A list of meta data (if any). '
+        additionalProperties:
+          type: string
+  HttpStatusCode:
+    type: integer
+    description: ''
+    x-enumNames:
+      - Continue
+      - SwitchingProtocols
+      - OK
+      - Created
+      - Accepted
+      - NonAuthoritativeInformation
+      - NoContent
+      - ResetContent
+      - PartialContent
+      - MultipleChoices
+      - Ambiguous
+      - MovedPermanently
+      - Moved
+      - Found
+      - Redirect
+      - SeeOther
+      - RedirectMethod
+      - NotModified
+      - UseProxy
+      - Unused
+      - TemporaryRedirect
+      - RedirectKeepVerb
+      - BadRequest
+      - Unauthorized
+      - PaymentRequired
+      - Forbidden
+      - NotFound
+      - MethodNotAllowed
+      - NotAcceptable
+      - ProxyAuthenticationRequired
+      - RequestTimeout
+      - Conflict
+      - Gone
+      - LengthRequired
+      - PreconditionFailed
+      - RequestEntityTooLarge
+      - RequestUriTooLong
+      - UnsupportedMediaType
+      - RequestedRangeNotSatisfiable
+      - ExpectationFailed
+      - UpgradeRequired
+      - InternalServerError
+      - NotImplemented
+      - BadGateway
+      - ServiceUnavailable
+      - GatewayTimeout
+      - HttpVersionNotSupported
+  NonPagedGroupResource:
+    type: object
+    description: >-
+      This class is NOT to be used as an actual response. This is to be used as
+      the `SwaggerResponse` return type for
+
+      non-paginated endpoints that return GroupResource.
+    properties:
+      id:
+        type: string
+        description: Group identifier.
+        format: guid
+      name:
+        type: string
+        description: The name of the group.
+      isAutomatic:
+        type: boolean
+        description: Whether the associate users are added automatically.
+      userIds:
+        type: array
+        description: >-
+          The user identifiers of associate users. Returns a max of 50,000.
+          Presence of default Id ("00000000-0000-0000-0000-000000000000") at the
+          end will indicate there are more than 50,000 UserIds.
+        items:
+          type: string
+          format: guid
+      dateEdited:
+        type: string
+        description: The group's last edited date.
+        format: date-time
+      dateAdded:
+        type: string
+        description: The date the group was added.
+        format: date-time
+  CreateGroupResource:
+    type: object
+    description: Represents the response resource for creating a group.
+    properties:
+      id:
+        type: string
+        description: Group identifier.
+        format: guid
+      name:
+        type: string
+        description: The name of the group.
+      externalId:
+        type: string
+        description: The external ID of the group.
+      scopedDepartmentId:
+        type: string
+        description: The ID of the department the group is scoped to.
+        format: guid
+      isAutomatic:
+        type: boolean
+        description: Whether the associate users are added automatically.
+      dateAdded:
+        type: string
+        description: The date the group was added.
+        format: date-time
+      dateEdited:
+        type: string
+        description: The group's last edited date.
+        format: date-time
+  CreateGroupRequest:
+    type: object
+    description: Request to create a new group.
+    required:
+      - name
+    properties:
+      name:
+        type: string
+        description: The name of the group.
+        minLength: 1
+      externalId:
+        type: string
+        description: The external ID of the group.
+      scopedDepartmentId:
+        type: string
+        description: The ID of the department the group is scoped to.
+        format: guid
+  AssignUsersToGroupRequest:
+    type: object
+    description: Request to assign users to a group.
+    required:
+      - userIds
+    properties:
+      userIds:
+        type: array
+        description: The IDs of the users to assign to the group.
+        items:
+          type: string
+          format: guid
+  UpdateGroupResource:
+    type: object
+    description: A resource returned after group information through the integration API.
+    properties:
+      id:
+        type: string
+        description: The group ID.
+        format: guid
+      name:
+        type: string
+        description: The group name.
+      externalId:
+        type: string
+        description: The group external ID.
+      scopedDepartmentId:
+        type: string
+        description: The group's scoped department ID.
+        format: guid
+      isAutomatic:
+        type: boolean
+        description: Whether user assignment is automatic or not.
+      dateAdded:
+        type: string
+        description: The date added.
+        format: date-time
+      dateEdited:
+        type: string
+        description: The date edited.
+        format: date-time
+  UpdateGroupRequest:
+    type: object
+    properties:
+      name:
+        type: string
+        description: The group's name.
+      externalId:
+        type: string
+        description: The group's external ID.
+      scopedDepartmentId:
+        type: string
+        description: 'The group''s scoped department ID. '
+        format: guid
+  UnassignUsersFromGroupRequest:
+    type: object
+    description: Request to unassign users from a group.
+    required:
+      - userIds
+    properties:
+      userIds:
+        type: array
+        description: The IDs of the users to unassign from the group.
+        items:
+          type: string
+          format: guid
+securityDefinitions:
+  api_key:
+    type: apiKey
+    name: x-api-key
+    in: header
+tags:
+  - name: Groups
+x-servers:
+  - url: https://rest.myabsorb.com
+    description: US
+  - url: https://rest.myabsorb.ca
+    description: CA
+  - url: https://rest.myabsorb.eu
+    description: EU
+  - url: https://rest.myabsorb.com.au
+    description: AU
